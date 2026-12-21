@@ -1,0 +1,13 @@
+# Setup Guard app on Cloudflare Workers' free plan.
+# Put live by .github/workflows/deploy.yml (run by hand only, never on its own).
+name = "setup-guard-app"
+main = "src/index.js"
+compatibility_date = "2026-01-01"
+
+[vars]
+# The scanner whose last scan the app shows. Setup Guard itself is not changed.
+SCANNER_REPO = "Austin-B-spec/setup-guard"
+
+# Checks for new alerts every 15 minutes (only when you turn the app's alerts on).
+[triggers]
+crons = ["*/15 * * * *"]
